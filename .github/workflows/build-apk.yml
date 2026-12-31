@@ -1,5 +1,5 @@
 - name: Setup Android SDK
-        uses: android-actions/setup-android@v4
+        uses: v4
         with:
           api-level: 34
           build-tools: "34.0.0"
