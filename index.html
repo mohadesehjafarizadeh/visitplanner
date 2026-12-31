@@ -1,367 +1,39 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>پروفن | مدیریت ویزیت داروخانه‌ها</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    :root {
-      --navy: #0f1f3d;
-      --gold: #c9a227;
-      --bg: #f4f6fa;
-      --card: #ffffff;
-      --border: #dde3ee;
-      --text: #1b2432;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; font-family: Vazirmatn, Tahoma, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); }
-    header {
-      background: var(--navy); color: #fff; padding: 14px 18px;
-      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
-      border-bottom: 3px solid var(--gold);
-    }
-    .brand { font-weight: 700; font-size: 1.05rem; }
-    .badge {
-      background: rgba(201,162,39,.18); color: #f6df8a; border: 1px solid var(--gold);
-      padding: 3px 10px; border-radius: 999px; font-size: .8rem;
-    }
-    .container { max-width: 1100px; margin: 18px auto; padding: 0 14px; }
-    .card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 16px; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(15,31,61,.04);
-    }
-    .login-box { max-width: 400px; margin: 48px auto; }
-    label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea {
-      width: 100%; padding: 10px 12px; border: 1px solid var(--border);
-      border-radius: 8px; font-size: .92rem; background: #fff;
-    }
-    textarea { min-height: 70px; resize: vertical; }
-    .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
-    button {
-      background: var(--navy); color: #fff; border: 0; border-radius: 8px;
-      padding: 10px 14px; cursor: pointer; font-weight: 600;
-    }
-    button.gold { background: var(--gold); color: #111; }
-    button.secondary { background: #e2e8f0; color: #1e293b; }
-    button:disabled { opacity: .5; cursor: not-allowed; }
-    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 12px; }
-    .list { display: grid; gap: 10px; }
-    .item {
-      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; background: #fff;
-    }
-    .item-title { font-weight: 700; color: var(--navy); }
-    .muted { color: var(--muted); font-size: .85rem; }
-    .msg { padding: 10px 12px; border-radius: 8px; margin-top: 10px; font-size: .88rem; }
-    .err { background: #fee2e2; color: #991b1b; }
-    .ok { background: #dcfce7; color: #166534; }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,.45);
-      display: none; align-items: center; justify-content: center; padding: 14px; z-index: 50;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal { background: #fff; border-radius: 12px; max-width: 560px; width: 100%; padding: 18px; max-height: 90vh; overflow: auto; }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">پروفن — سامانه ویزیت و داروخانه‌ها</div>
-    <div id="userInfo" style="display:none; gap:8px; align-items:center; flex-wrap:wrap;">
-      <span id="roleBadge" class="badge"></span>
-      <button class="secondary" onclick="logout()">خروج</button>
-    </div>
-  </header>
+name: Build Android APK
 
-  <div class="container">
-    <!-- فرم ورود -->
-    <div id="loginView" class="card login-box">
-      <h3 style="margin-top:0; color:var(--navy);">ورود به حساب</h3>
-      <div style="margin-bottom:10px;">
-        <label>ایمیل</label>
-        <input id="email" type="email" placeholder="admin@profan.ir" />
-      </div>
-      <div style="margin-bottom:12px;">
-        <label>رمز عبور</label>
-        <input id="password" type="password" placeholder="••••••••" />
-      </div>
-      <button class="gold" style="width:100%;" onclick="login()">ورود</button>
-      <div id="loginMsg"></div>
-    </div>
+on:
+  workflow_dispatch:
 
-    <!-- نمای اصلی -->
-    <div id="appView" style="display:none;">
-      <div class="card">
-        <div class="toolbar">
-          <input id="searchInput" placeholder="جستجو در نام، داروخانه، موبایل یا آدرس..." oninput="renderPharmacies()" style="flex:1; min-width:220px;" />
-          <select id="cityFilter" onchange="renderPharmacies()" style="max-width:190px;">
-            <option value="">همه شهرها</option>
-          </select>
-          <span id="countLabel" class="muted"></span>
-        </div>
-        <div id="appMsg"></div>
-      </div>
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
 
-      <div id="pharmacyList" class="list"></div>
-    </div>
-  </div>
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
 
-  <!-- مودال ویرایش / ثبت ویزیت -->
-  <div id="editModal" class="modal-backdrop">
-    <div class="modal">
-      <h3 id="modalTitle" style="margin-top:0; color:var(--navy);">ثبت ویزیت / ویرایش</h3>
-      <input type="hidden" id="editId" />
+      - uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "17"
 
-      <div class="row">
-        <div>
-          <label>نام مشتری</label>
-          <input id="f_customer_name" />
-        </div>
-        <div>
-          <label>نام موسسه / داروخانه</label>
-          <input id="f_institution_name" />
-        </div>
-      </div>
+      - uses: android-actions/setup-android@v3
 
-      <div class="row" style="margin-top:10px;">
-        <div>
-          <label>موبایل</label>
-          <input id="f_mobile" />
-        </div>
-        <div>
-          <label>شهر</label>
-          <input id="f_city" />
-        </div>
-      </div>
+      - name: Build APK
+        run: |
+          mkdir -p www
+          cp index.html www/index.html
+          npm init -y
+          npm install --no-save @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Profan Visits" "ir.profan.visits" --web-dir=www
+          npx cap add android
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
-      <div style="margin-top:10px;">
-        <label>آدرس کامل</label>
-        <input id="f_full_address" />
-      </div>
-
-      <div class="row" style="margin-top:10px;">
-        <div>
-          <label>وضعیت پیگیری</label>
-          <select id="f_status">
-            <option value="جدید">جدید</option>
-            <option value="ویزیت شده">ویزیت شده</option>
-            <option value="نیاز به پیگیری">نیاز به پیگیری</option>
-            <option value="سفارش ثبت شد">سفارش ثبت شد</option>
-          </select>
-        </div>
-        <div>
-          <label>تاریخ پیگیری (شمسی/متنی)</label>
-          <input id="f_followup_date" placeholder="مثلاً 1405/10/15" />
-        </div>
-      </div>
-
-      <div style="margin-top:10px;">
-        <label>گزارش ویزیت / یادداشت جدید</label>
-        <textarea id="f_note" placeholder="نتیجه ویزیت یا سفارش..."></textarea>
-      </div>
-
-      <div id="historyBox" class="muted" style="margin-top:10px;"></div>
-
-      <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:14px;">
-        <button class="secondary" onclick="closeModal()">بستن</button>
-        <button id="saveBtn" class="gold" onclick="savePharmacy()">ذخیره</button>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const SUPABASE_URL = "https://kafqzxaontfoktrtrrfw.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_bdpMqf_h1uT3K8to0glKxg_Gp4X75zy";
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    let currentProfile = null;
-    let pharmacies = [];
-
-    function showMsg(elId, text, isErr = false) {
-      const el = document.getElementById(elId);
-      el.className = "msg " + (isErr ? "err" : "ok");
-      el.textContent = text;
-    }
-
-    async function login() {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const { error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return showMsg("loginMsg", "خطا در ورود: " + error.message, true);
-      await initSession();
-    }
-
-    async function logout() {
-      await sb.auth.signOut();
-      currentProfile = null;
-      document.getElementById("appView").style.display = "none";
-      document.getElementById("userInfo").style.display = "none";
-      document.getElementById("loginView").style.display = "block";
-    }
-
-    async function initSession() {
-      const { data: { user } } = await sb.auth.getUser();
-      if (!user) return;
-
-      const { data: profile, error } = await sb
-        .from("profiles")
-        .select("role, company, full_name")
-        .eq("id", user.id)
-        .single();
-
-      if (error || !profile) {
-        return showMsg("loginMsg", "نقش کاربر در profiles پیدا نشد.", true);
-      }
-
-      currentProfile = profile;
-      document.getElementById("loginView").style.display = "none";
-      document.getElementById("appView").style.display = "block";
-      document.getElementById("userInfo").style.display = "flex";
-      document.getElementById("roleBadge").textContent =
-        `${profile.full_name || user.email} | ${profile.role}`;
-
-      await loadPharmacies();
-    }
-
-    async function loadPharmacies() {
-      const { data, error } = await sb
-        .from("pharmacies")
-        .select("*")
-        .order("id", { ascending: true });
-
-      if (error) return showMsg("appMsg", "خطا در خواندن داده‌ها: " + error.message, true);
-      pharmacies = data || [];
-
-      const cities = [...new Set(pharmacies.map(p => p.city).filter(Boolean))].sort();
-      const citySelect = document.getElementById("cityFilter");
-      citySelect.innerHTML = '<option value="">همه شهرها</option>' +
-        cities.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
-
-      renderPharmacies();
-    }
-
-    function escapeHtml(s) {
-      return String(s ?? "").replace(/[&<>"']/g, m => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
-
-    function renderPharmacies() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const city = document.getElementById("cityFilter").value;
-
-      const filtered = pharmacies.filter(p => {
-        const matchCity = !city || p.city === city;
-        const hay = `${p.customer_name || ""} ${p.institution_name || ""} ${p.mobile || ""} ${p.full_address || ""} ${p.city || ""}`.toLowerCase();
-        return matchCity && (!q || hay.includes(q));
-      });
-
-      document.getElementById("countLabel").textContent = `${filtered.length} از ${pharmacies.length} رکورد`;
-      const canWrite = currentProfile?.role === "admin" || currentProfile?.role === "visitor";
-
-      document.getElementById("pharmacyList").innerHTML = filtered.map(p => {
-        const extra = p.extra_data || {};
-        return `
-          <div class="item">
-            <div>
-              <div class="item-title">${escapeHtml(p.institution_name || "بدون نام")} <span class="muted">(${escapeHtml(p.city || "-")})</span></div>
-              <div class="muted">مسئول: ${escapeHtml(p.customer_name || "-")} | موبایل: ${escapeHtml(p.mobile || "-")}</div>
-              <div class="muted">${escapeHtml(p.full_address || "")}</div>
-              <div class="muted" style="margin-top:4px;">وضعیت: <strong>${escapeHtml(extra.status || "جدید")}</strong> ${extra.followup_date ? "| پیگیری: " + escapeHtml(extra.followup_date) : ""}</div>
-            </div>
-            <div style="display:flex; align-items:center;">
-              <button class="secondary" onclick="openModal(${p.id})">${canWrite ? "ویرایش / ویزیت" : "مشاهده"}</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openModal(id) {
-      const p = pharmacies.find(x => x.id === id);
-      if (!p) return;
-
-      const isAdmin = currentProfile?.role === "admin";
-      const canWrite = isAdmin || currentProfile?.role === "visitor";
-      const extra = p.extra_data || {};
-      const history = Array.isArray(p.visit_history) ? p.visit_history : [];
-
-      document.getElementById("editId").value = p.id;
-      document.getElementById("f_customer_name").value = p.customer_name || "";
-      document.getElementById("f_institution_name").value = p.institution_name || "";
-      document.getElementById("f_mobile").value = p.mobile || "";
-      document.getElementById("f_city").value = p.city || "";
-      document.getElementById("f_full_address").value = p.full_address || "";
-      document.getElementById("f_status").value = extra.status || "جدید";
-      document.getElementById("f_followup_date").value = extra.followup_date || "";
-      document.getElementById("f_note").value = "";
-
-      // فقط ادمین مشخصات پایه را ویرایش می‌کند؛ ویزیتور وضعیت/پیگیری/گزارش؛ سرپرست فقط می‌بیند
-      ["f_customer_name", "f_institution_name", "f_mobile", "f_city", "f_full_address"].forEach(idField => {
-        document.getElementById(idField).disabled = !isAdmin;
-      });
-      ["f_status", "f_followup_date", "f_note"].forEach(idField => {
-        document.getElementById(idField).disabled = !canWrite;
-      });
-      document.getElementById("saveBtn").style.display = canWrite ? "inline-block" : "none";
-
-      document.getElementById("historyBox").innerHTML = history.length
-        ? "<strong>سوابق ویزیت:</strong><br>" + history.slice().reverse().map(h =>
-            `• [${escapeHtml(h.date || "")}] ${escapeHtml(h.by || "")}: ${escapeHtml(h.note || "")}`
-          ).join("<br>")
-        : "هنوز سابقه ویزیتی ثبت نشده است.";
-
-      document.getElementById("editModal").classList.add("open");
-    }
-
-    function closeModal() {
-      document.getElementById("editModal").classList.remove("open");
-    }
-
-    async function savePharmacy() {
-      const id = Number(document.getElementById("editId").value);
-      const p = pharmacies.find(x => x.id === id);
-      if (!p) return;
-
-      const isAdmin = currentProfile?.role === "admin";
-      const extra = { ...(p.extra_data || {}) };
-      extra.status = document.getElementById("f_status").value;
-      extra.followup_date = document.getElementById("f_followup_date").value.trim();
-
-      const history = Array.isArray(p.visit_history) ? [...p.visit_history] : [];
-      const note = document.getElementById("f_note").value.trim();
-      if (note) {
-        history.push({
-          date: new Date().toLocaleDateString("fa-IR"),
-          by: currentProfile.full_name || currentProfile.role,
-          note
-        });
-      }
-
-      const payload = { extra_data: extra, visit_history: history };
-      if (isAdmin) {
-        payload.customer_name = document.getElementById("f_customer_name").value.trim();
-        payload.institution_name = document.getElementById("f_institution_name").value.trim();
-        payload.mobile = document.getElementById("f_mobile").value.trim();
-        payload.city = document.getElementById("f_city").value.trim();
-        payload.full_address = document.getElementById("f_full_address").value.trim();
-      }
-
-      const btn = document.getElementById("saveBtn");
-      btn.disabled = true;
-      const { error } = await sb.from("pharmacies").update(payload).eq("id", id);
-      btn.disabled = false;
-
-      if (error) return showMsg("appMsg", "خطا در ذخیره: " + error.message, true);
-
-      closeModal();
-      showMsg("appMsg", "تغییرات با موفقیت ذخیره شد.");
-      await loadPharmacies();
-    }
-
-    initSession();
-  </script>
-</body>
-</html>
+      - uses: actions/upload-artifact@v4
+        with:
+          name: profan-android-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
