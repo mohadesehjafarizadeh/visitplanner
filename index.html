@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>پلنر شناسنامه مشتری و سوابق ویزیت</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" type="text/css" />
+  <style>
+    :root {
+      --primary: #0f4c3a;
+      --primary-dark: #093024;
+      --primary-light: #1b6b53;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --bg-cream: #f6f4ef;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border: #e5e7eb;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Vazirmatn', Tahoma, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #e5e7eb;
+      color: var(--text-main);
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
+      background-color: var(--bg-cream);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: 0 0 25px rgba(0,0,0,0.15);
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: white;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid var(--gold);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .app-header h1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--gold-light);
+    }
+
+    .app-header .subtitle {
+      font-size: 0.72rem;
+      color: #d1fae5;
+      margin-top: 2px;
+    }
+
+    .header-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(212,175,55,0.5);
+      color: white;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .role-banner {
+      background: var(--gold);
+      color: #1f2937;
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px;
+      display: none;
+    }
+
+    /* Content area */
+    .content {
+      flex: 1;
+      padding: 14px;
+      padding-bottom: 85px;
+      overflow-y: auto;
+    }
+
+    .view {
+      display: none;
+      animation: fadeIn 0.2s ease-in-out;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      border: 1px solid #ece8df;
+      overflow: hidden;
+    }
+
+    .card-header {
+      background: var(--primary);
+      color: var(--gold-light);
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .card-body {
+      padding: 12px 14px;
+    }
+
+    /* Login Screen */
+    #login-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(160deg, var(--primary-dark) 0%, var(--primary) 100%);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 400px;
+      background: var(--bg-cream);
+      border-radius: 20px;
+      padding: 24px 20px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+
+    .login-title {
+      text-align: center;
+      color: var(--primary);
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .login-sub {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      margin-bottom: 18px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      background: white;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(15, 76, 58, 0.15);
+    }
+
+    .form-control:disabled, .form-control[readonly] {
+      background: #f3f4f6;
+      color: #4b5563;
+      cursor: not-allowed;
+    }
+
+    textarea.form-control {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.6;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #1f2937;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: white;
+    }
+
+    .quick-roles {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+    }
+
+    .quick-roles button {
+      font-size: 0.72rem;
+      padding: 6px 4px;
+      border-radius: 8px;
+      border: 1px solid var(--primary);
+      background: white;
+      color: var(--primary);
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    /* Dashboard stats */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      border: 1px solid #ece8df;
+      border-bottom: 4px solid var(--gold);
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .stat-card.active-stat {
+      background: var(--primary);
+      color: white;
+    }
+
+    .stat-card .stat-num {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-card.active-stat .stat-num {
+      color: var(--gold-light);
+    }
+
+    .stat-card .stat-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    /* List items */
+    .list-item {
+      background: white;
+      border: 1px solid #ece8df;
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .list-item:hover {
+      border-color: var(--gold);
+      background: #fffdf8;
+    }
+
+    .list-item-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .list-item-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .badge {
+      padding: 4px 8px;
+      border-radius: 20px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-gold {
+      background: var(--gold-light);
+      color: #713f12;
+      border: 1px solid var(--gold);
+    }
+
+    .badge-gray {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .badge-green {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    /* Toggle Normal / VIP */
+    .toggle-group {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .toggle-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      background: #f9fafb;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toggle-btn.selected-normal {
+      background: #e5e7eb;
+      border-color: #6b7280;
+      color: #1f2937;
+    }
+
+    .toggle-btn.selected-vip {
+      background: var(--gold-light);
+      border-color: var(--gold);
+      color: #713f12;
+    }
+
+    .copy-btn {
+      background: var(--gold-light);
+      color: #713f12;
+      border: 1px solid var(--gold);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 6px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      max-width: 480px;
+      background: var(--primary-dark);
+      border-top: 2px solid var(--gold);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px;
+      z-index: 60;
+    }
+
+    .nav-item {
+      background: none;
+      border: none;
+      color: #a7f3d0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 0;
+    }
+
+    .nav-item.active {
+      color: var(--gold);
+    }
+
+    .nav-icon {
+      font-size: 1.2rem;
+    }
+
+    /* Modals */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      z-index: 300;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      width: 100%;
+      max-width: 340px;
+      border-radius: 16px;
+      padding: 18px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    /* Jalali Calendar Popup */
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+
+    .cal-day-name {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding-bottom: 4px;
+    }
+
+    .cal-day {
+      padding: 7px 0;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      background: #f3f4f6;
+    }
+
+    .cal-day:hover {
+      background: var(--gold-light);
+    }
+
+    .cal-day.today {
+      border: 2px solid var(--primary);
+      font-weight: 800;
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .toast {
+      position: fixed;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1f2937;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      z-index: 400;
+      display: none;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      padding: 6px 0;
+      border-bottom: 1px solid #f3f4f6;
+    }
+    .info-row:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Login Screen -->
+  <div id="login-screen">
+    <div class="login-box">
+      <div class="login-title">پلنر شناسنامه مشتری</div>
+      <div class="login-sub">ورود ماهانه (اعتبار نشست: ۳۰ روز)</div>
+
+      <div class="form-group">
+        <label>نام شرکت پخش</label>
+        <input type="text" id="login-company" class="form-control" placeholder="مثلاً پخش دارویی سلامت">
+      </div>
+      <div class="form-group">
+        <label>نام کاربری</label>
+        <input type="text" id="login-user" class="form-control" placeholder="admin / visitor / supervisor">
+      </div>
+      <div class="form-group">
+        <label>رمز عبور</label>
+        <input type="password" id="login-pass" class="form-control" placeholder="رمز عبور">
+      </div>
+      <div id="login-error" style="color: var(--danger); font-size: 0.78rem; margin-bottom: 10px; display: none; text-align:center;"></div>
+      <button class="btn btn-primary" onclick="handleLogin()">ورود به سامانه</button>
+
+      <div class="quick-roles">
+        <button type="button" onclick="fillDemo('visitor','1234','پخش پروفن')">تست ویزیتور</button>
+        <button type="button" onclick="fillDemo('admin','admin123','پخش پروفن')">تست مدیر</button>
+        <button type="button" onclick="fillDemo('supervisor','sup123','پخش پروفن')">تست سرپرست</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div>
+      <h1 id="header-title">داشبورد</h1>
+      <div class="subtitle" id="header-subtitle">Customer Visit Planner</div>
+    </div>
+    <button class="header-btn" onclick="openExitModal()">خروج</button>
+  </header>
+
+  <!-- Supervisor Readonly Banner -->
+  <div id="role-banner" class="role-banner"></div>
+
+  <!-- Main Content -->
+  <main class="content">
+    <!-- Dashboard View -->
+    <section id="view-dashboard" class="view active">
+      <div class="stats-grid">
+        <div class="stat-card active-stat" id="stat-today-btn" onclick="switchDashTab('today')">
+          <div class="stat-num" id="stat-today-count">0</div>
+          <div class="stat-label">ویزیت امروز</div>
+        </div>
+        <div class="stat-card" id="stat-followup-btn" onclick="switchDashTab('followup')">
+          <div class="stat-num" id="stat-followup-count">0</div>
+          <div class="stat-label">پیگیری فعال</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <span id="dash-list-title">لیست ویزیت‌های امروز</span>
+          <span id="today-date-badge" style="font-size:0.75rem; color:white;"></span>
+        </div>
+        <div class="card-body" id="dash-list-container"></div>
+      </div>
+    </section>
+
+    <!-- Pharmacies List View -->
+    <section id="view-pharmacies" class="view">
+      <div class="card">
+        <div class="card-body">
+          <input type="text" id="pharmacy-search" class="form-control" placeholder="جستجو در نام داروخانه یا مشتری..." oninput="renderPharmacies()">
+          <button id="add-pharmacy-btn" class="btn btn-gold" style="width:100%; margin-top:8px; display:none;" onclick="addNewPharmacy()">+ افزودن داروخانه جدید (ویژه مدیر)</button>
+        </div>
+      </div>
+      <div id="pharmacies-container"></div>
+    </section>
+
+    <!-- Customer Detail View -->
+    <section id="view-customer" class="view">
+      <button class="btn btn-outline" style="margin-bottom:10px; padding:6px 12px; font-size:0.8rem;" onclick="switchView('pharmacies')">→ بازگشت به لیست داروخانه‌ها</button>
+
+      <!-- Card 1: Basic Info -->
+      <div class="card">
+        <div class="card-header">
+          <span>مشخصات مشتری</span>
+          <span id="cust-type-badge" class="badge badge-gray">عادی</span>
+        </div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>نام داروخانه</label>
+            <input type="text" id="c-pharmacy" class="form-control admin-only">
+          </div>
+          <div class="form-group">
+            <label>نام مشتری / پزشک / مسئول</label>
+            <input type="text" id="c-name" class="form-control admin-only">
+          </div>
+          <div class="form-group">
+            <label>شماره تماس مشتری <button type="button" class="copy-btn" onclick="copyText('c-phone')">کپی</button></label>
+            <input type="text" id="c-phone" class="form-control admin-only">
+          </div>
+          <div class="form-group">
+            <label>آدرس</label>
+            <input type="text" id="c-address" class="form-control admin-only">
+          </div>
+          <div class="form-group">
+            <label>نوع ارتباط</label>
+            <select id="c-contactType" class="form-control editable-field">
+              <option value="حضوری">حضوری</option>
+              <option value="تلفنی">تلفنی</option>
+              <option value="ترکیبی">ترکیبی</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>وضعیت مشتری (قابل تنظیم برای شما)</label>
+            <div class="toggle-group">
+              <button type="button" id="btn-status-normal" class="toggle-btn" onclick="setCustomerStatus('عادی')">عادی</button>
+              <button type="button" id="btn-status-vip" class="toggle-btn" onclick="setCustomerStatus('ویژه')">★ ویژه</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 2: Key People -->
+      <div class="card">
+        <div class="card-header">اطلاعات افراد کلیدی</div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>نام مسئول سفارشات</label>
+            <input type="text" id="c-orderManager" class="form-control admin-only">
+          </div>
+          <div class="form-group">
+            <label>شماره تماس مسئول سفارشات <button type="button" class="copy-btn" onclick="copyText('c-orderPhone')">کپی</button></label>
+            <input type="text" id="c-orderPhone" class="form-control admin-only">
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Needs -->
+      <div class="card">
+        <div class="card-header">سبد مصرفی و نیاز مشتری</div>
+        <div class="card-body">
+          <div class="form-group">
+            <label>اقلام مصرفی</label>
+            <input type="text" id="c-consumed" class="form-control editable-field">
+          </div>
+          <div class="form-group">
+            <label>اقلام موجود در سبد</label>
+            <input type="text" id="c-basket" class="form-control editable-field">
+          </div>
+          <div class="form-group">
+            <label>محصولات پیشنهادی</label>
+            <input type="text" id="c-suggested" class="form-control editable-field">
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 4: Financial (Removed balance & settlement terms) -->
+      <div class="card">
+        <div class="card-header">حسابداری و شرایط مالی</div>
+        <div class="card-body">
+          <div class="two-col">
+            <div class="form-group">
+              <label>نوع پرداخت</label>
+              <select id="c-paymentType" class="form-control editable-field">
+                <option value="نقدی">نقدی</option>
+                <option value="اعتباری">اعتباری</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>تاریخ اولین فاکتور</label>
+              <input type="text" id="c-firstInvoice" class="form-control date-picker-input editable-field" readonly placeholder="انتخاب تاریخ" onclick="openCalendar('c-firstInvoice')">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>نام مسئول مالی / حسابدار</label>
+            <input type="text" id="c-accountant" class="form-control editable-field">
+          </div>
+          <div class="form-group">
+            <label>شماره تماس حسابدار <button type="button" class="copy-btn" onclick="copyText('c-accountantPhone')">کپی</button></label>
+            <input type="text" id="c-accountantPhone" class="form-control editable-field">
+          </div>
+        </div>
+      </div>
+
+      <!-- Save customer button -->
+      <button id="save-customer-btn" class="btn btn-primary" style="margin-bottom:14px;" onclick="saveCurrentCustomer()">ذخیره تغییرات شناسنامه</button>
+
+      <!-- Card 5: Visits & Follow-up -->
+      <div class="card">
+        <div class="card-header">ثبت ویزیت جدید و پیگیری بعدی</div>
+        <div class="card-body">
+          <div class="two-col">
+            <div class="form-group">
+              <label>نوع ویزیت</label>
+              <select id="v-type" class="form-control editable-field">
+                <option value="حضوری">ویزیت حضوری</option>
+                <option value="تلفنی">تماس تلفنی</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>تاریخ ویزیت</label>
+              <input type="text" id="v-date" class="form-control date-picker-input editable-field" readonly onclick="openCalendar('v-date')">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>نتیجه ویزیت</label>
+            <input type="text" id="v-result" class="form-control editable-field" placeholder="مثلاً توافق نهایی، ثبت سفارش...">
+          </div>
+          <div class="two-col">
+            <div class="form-group">
+              <label>تاریخ پیگیری بعدی</label>
+              <input type="text" id="v-followup-date" class="form-control date-picker-input editable-field" readonly placeholder="انتخاب از تقویم" onclick="openCalendar('v-followup-date')">
+            </div>
+            <div class="form-group">
+              <label>موضوع پیگیری</label>
+              <input type="text" id="v-followup-note" class="form-control editable-field" placeholder="بررسی وضعیت سفارش">
+            </div>
+          </div>
+          <button id="add-visit-btn" class="btn btn-gold" style="width:100%;" onclick="addVisitRecord()">ثبت ویزیت و انتقال خودکار به پیگیری‌ها</button>
+
+          <div style="margin-top:14px;">
+            <strong style="font-size:0.84rem; color:var(--primary-dark);">سوابق ثبت‌شده:</strong>
+            <div id="customer-visits-list" style="margin-top:6px;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Followups View -->
+    <section id="view-followups" class="view">
+      <div class="card">
+        <div class="card-header">پیگیری‌های فعال (از نزدیک‌ترین تاریخ)</div>
+        <div class="card-body" id="followups-container"></div>
+      </div>
+    </section>
+
+    <!-- Planner View -->
+    <section id="view-planner" class="view">
+      <div class="card">
+        <div class="card-header">سهمیه</div>
+        <div class="card-body">
+          <textarea id="plan-quota" class="form-control editable-field" placeholder="متن کامل و یادداشت‌های مربوط به سهمیه..." oninput="savePlanner()"></textarea>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">تاکیدی روز</div>
+        <div class="card-body">
+          <textarea id="plan-daily" class="form-control editable-field" placeholder="محصولات یا کارهای تاکیدی امروز..." oninput="savePlanner()"></textarea>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">افزایش قیمتی‌ها</div>
+        <div class="card-body">
+          <textarea id="plan-price" class="form-control editable-field" placeholder="لیست اقلام دارای افزایش قیمت..." oninput="savePlanner()"></textarea>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">پیمنت بالا</div>
+        <div class="card-body">
+          <textarea id="plan-payment" class="form-control editable-field" placeholder="توضیحات پیمنت بالا و شرایط ویژه..." oninput="savePlanner()"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings View -->
+    <section id="view-settings" class="view">
+      <div class="card">
+        <div class="card-header">اطلاعات حساب کاربری فعال</div>
+        <div class="card-body">
+          <div class="info-row"><span>نام شرکت پخش:</span><strong id="set-company">-</strong></div>
+          <div class="info-row"><span>نام کاربری:</span><strong id="set-user">-</strong></div>
+          <div class="info-row"><span>نقش کاربری:</span><strong id="set-role">-</strong></div>
+          <div class="info-row"><span>تاریخ انقضای نشست (ماهانه):</span><strong id="set-expiry">-</strong></div>
+          <button class="btn btn-danger" style="width:100%; margin-top:14px;" onclick="openExitModal()">خروج از حساب کاربری</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-view="dashboard" onclick="switchView('dashboard')">
+      <span class="nav-icon">🏠</span><span>داشبورد</span>
+    </button>
+    <button class="nav-item" data-view="pharmacies" onclick="switchView('pharmacies')">
+      <span class="nav-icon">🏥</span><span>داروخانه‌ها</span>
+    </button>
+    <button class="nav-item" data-view="followups" onclick="switchView('followups')">
+      <span class="nav-icon">📋</span><span>پیگیری‌ها</span>
+    </button>
+    <button class="nav-item" data-view="planner" onclick="switchView('planner')">
+      <span class="nav-icon">📝</span><span>پلنر</span>
+    </button>
+    <button class="nav-item" data-view="settings" onclick="switchView('settings')">
+      <span class="nav-icon">⚙️</span><span>تنظیمات</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Exit Confirmation Modal -->
+<div id="exit-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-title">آیا مطمئن هستید از خروج؟</div>
+    <p style="font-size:0.82rem; color:var(--text-muted); text-align:center; margin-bottom:14px;">
+      با خروج از حساب، برای ورود مجدد باید نام کاربری، رمز عبور و نام شرکت پخش را وارد کنید.
+    </p>
+    <div class="two-col">
+      <button class="btn btn-danger" onclick="confirmLogout()">بله، خارج شو</button>
+      <button class="btn btn-outline" onclick="closeExitModal()">انصراف</button>
+    </div>
+  </div>
+</div>
+
+<!-- Jalali Calendar Modal -->
+<div id="calendar-modal" class="modal-overlay">
+  <div class="modal-box">
+    <div class="cal-header">
+      <button class="header-btn" style="color:var(--primary); border-color:var(--primary);" onclick="changeCalMonth(-1)">◀</button>
+      <strong id="cal-month-year" style="font-size:0.9rem; color:var(--primary-dark);"></strong>
+      <button class="header-btn" style="color:var(--primary); border-color:var(--primary);" onclick="changeCalMonth(1)">▶</button>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <button class="btn btn-outline" style="width:100%; margin-top:12px;" onclick="closeCalendar()">بستن تقویم</button>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+  // --- Jalali Date Helpers (Simplified Accurate Converter) ---
+  function gregorianToJalali(gy, gm, gd) {
+    const g_d_m = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334];
+    let gy2 = (gm > 2) ? (gy + 1) : gy;
+    let days = 355666 + (365 * gy) + ~~((gy2 + 3) / 4) - ~~((gy2 + 99) / 100) + ~~((gy2 + 399) / 400) + gd + g_d_m[gm - 1];
+    let jy = -1595 + (33 * ~~(days / 12053));
+    days %= 12053;
+    jy += 4 * ~~(days / 1461);
+    days %= 1461;
+    if (days > 365) { jy += ~~((days - 1) / 365); days = (days - 1) % 365; }
+    let jm = (days < 186) ? 1 + ~~(days / 31) : 7 + ~~((days - 186) / 30);
+    let jd = 1 + ((days < 186) ? (days % 31) : ((days - 186) % 30));
+    return [jy, jm, jd];
+  }
+
+  const nowG = new Date();
+  const todayJ = gregorianToJalali(nowG.getFullYear(), nowG.getMonth() + 1, nowG.getDate());
+  const formatJ = (y, m, d) => `${y}/${String(m).padStart(2,'0')}/${String(d).padStart(2,'0')}`;
+  const TODAY_STR = formatJ(todayJ[0], todayJ[1], todayJ[2]);
+
+  const JALALI_MONTHS = ["فروردین","اردیبهشت","خرداد","تیر","مرداد","شهریور","مهر","آبان","آذر","دی","بهمن","اسفند"];
+  const DAYS_IN_MONTH = (y, m) => m <= 6 ? 31 : (m <= 11 ? 30 : (((y % 33) === 1 || (y % 33) === 5 || (y % 33) === 9 || (y % 33) === 13 || (y % 33) === 17 || (y % 33) === 22 || (y % 33) === 26 || (y % 33) === 30) ? 30 : 29));
+
+  // --- Accounts & Roles ---
+  const ACCOUNTS = {
+    'admin': { pass: 'admin123', role: 'admin', label: 'مدیر کل' },
+    'visitor': { pass: '1234', role: 'visitor', label: 'ویزیتور' },
+    'supervisor': { pass: 'sup123', role: 'supervisor', label: 'سرپرست (فقط خواندنی)' }
+  };
+
+  // --- Default Sample Data ---
+  const DEFAULT_CUSTOMERS = [
+    {
+      id: 1,
+      pharmacy: "داروخانه سلامت",
+      name: "آقای محمد رضایی",
+      phone: "09123456789",
+      address: "تهران، خیابان انقلاب، پلاک ۱۲۳",
+      orderManager: "خانم احمدی",
+      orderPhone: "09198765432",
+      contactType: "حضوری",
+      status: "ویژه",
+      consumed: "مکمل‌های ویتامینی، محصولات بهداشتی",
+      basket: "ویتامین D، مولتی‌ویتامین",
+      suggested: "محصولات جدید برند شرکت",
+      paymentType: "نقدی",
+      firstInvoice: "1404/01/10",
+      accountant: "آقای حسینی",
+      accountantPhone: "09111222333",
+      visits: [
+        { type: "حضوری", date: TODAY_STR, result: "توافق نهایی", followupDate: "1405/10/15", followupNote: "بررسی وضعیت سفارش" }
+      ]
+    },
+    {
+      id: 2,
+      pharmacy: "داروخانه امید",
+      name: "دکتر سارا کریمی",
+      phone: "09120001122",
+      address: "تهران، سعادت‌آباد، بلوار دریا",
+      orderManager: "آقای نوری",
+      orderPhone: "09129998877",
+      contactType: "حضوری",
+      status: "عادی",
+      consumed: "آرایشی و مراقبت پوست",
+      basket: "ضدآفتاب، کرم مرطوب‌کننده",
+      suggested: "سرم ویتامین C",
+      paymentType: "اعتباری",
+      firstInvoice: "1404/05/20",
+      accountant: "خانم مرادی",
+      accountantPhone: "09351112233",
+      visits: []
+    },
+    {
+      id: 3,
+      pharmacy: "داروخانه پارسیان",
+      name: "دکتر علی شریفی",
+      phone: "09124445566",
+      address: "تهران، ونک، خیابان ملاصدرا",
+      orderManager: "خانم کاظمی",
+      orderPhone: "09127776655",
+      contactType: "تلفنی",
+      status: "عادی",
+      consumed: "مکمل‌های ورزشی و دارویی",
+      basket: "پروتئین، منیزیم",
+      suggested: "امگا ۳ خارجی",
+      paymentType: "نقدی",
+      firstInvoice: "1404/08/01",
+      accountant: "آقای اکبری",
+      accountantPhone: "09128889900",
+      visits: []
+    }
+  ];
+
+  // --- State ---
+  let session = null;
+  let customers = [];
+  let currentCustomerId = null;
+  let dashTab = 'today';
+  let activeDateInputId = null;
+  let calYear = todayJ[0];
+  let calMonth = todayJ[1];
+
+  function loadStorage() {
+    const savedCustomers = localStorage.getItem('vp_customers');
+    customers = savedCustomers ? JSON.parse(savedCustomers) : DEFAULT_CUSTOMERS;
+    const savedSession = localStorage.getItem('vp_session');
+    if (savedSession) {
+      const parsed = JSON.parse(savedSession);
+      if (Date.now() < parsed.expiresAt) {
+        session = parsed;
+      } else {
+        localStorage.removeItem('vp_session');
+      }
+    }
+  }
+
+  function saveCustomers() {
+    localStorage.setItem('vp_customers', JSON.stringify(customers));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 2200);
+  }
+
+  function fillDemo(u, p, c) {
+    document.getElementById('login-user').value = u;
+    document.getElementById('login-pass').value = p;
+    document.getElementById('login-company').value = c;
+  }
+
+  function handleLogin() {
+    const company = document.getElementById('login-company').value.trim();
+    const user = document.getElementById('login-user').value.trim().toLowerCase();
+    const pass = document.getElementById('login-pass').value.trim();
+    const err = document.getElementById('login-error');
+
+    if (!company || !user || !pass) {
+      err.textContent = 'لطفاً نام شرکت پخش، نام کاربری و رمز عبور را وارد کنید.';
+      err.style.display = 'block';
+      return;
+    }
+
+    const acc = ACCOUNTS[user];
+    if (!acc || acc.pass !== pass) {
+      err.textContent = 'نام کاربری یا رمز عبور نادرست است.';
+      err.style.display = 'block';
+      return;
+    }
+
+    err.style.display = 'none';
+    const expiresAt = Date.now() + (30 * 24 * 60 * 60 * 1000);
+    session = { user, role: acc.role, roleLabel: acc.label, company, expiresAt };
+    localStorage.setItem('vp_session', JSON.stringify(session));
+    initApp();
+  }
+
+  function initApp() {
+    if (!session) {
+      document.getElementById('login-screen').style.display = 'flex';
+      return;
+    }
+    document.getElementById('login-screen').style.display = 'none';
+    document.getElementById('today-date-badge').textContent = 'امروز: ' + TODAY_STR;
+
+    // Role Banner & Permissions
+    const banner = document.getElementById('role-banner');
+    if (session.role === 'supervisor') {
+      banner.style.display = 'block';
+      banner.textContent = 'حالت سرپرست فعال است — دسترسی فقط خواندنی (امکان ویرایش وجود ندارد)';
+    } else if (session.role === 'admin') {
+      banner.style.display = 'block';
+      banner.style.background = '#d1fae5';
+      banner.textContent = 'حالت مدیر کل فعال است — دسترسی کامل به ویرایش و افزودن داروخانه';
+    } else {
+      banner.style.display = 'none';
+    }
+
+    document.getElementById('add-pharmacy-btn').style.display = session.role === 'admin' ? 'inline-flex' : 'none';
+
+    // Settings Info
+    document.getElementById('set-company').textContent = session.company;
+    document.getElementById('set-user').textContent = session.user;
+    document.getElementById('set-role').textContent = session.roleLabel;
+    const expDate = new Date(session.expiresAt);
+    const expJ = gregorianToJalali(expDate.getFullYear(), expDate.getMonth() + 1, expDate.getDate());
+    document.getElementById('set-expiry').textContent = formatJ(expJ[0], expJ[1], expJ[2]);
+
+    loadPlanner();
+    renderDashboard();
+    renderPharmacies();
+    renderFollowups();
+    applyRoleLocks();
+  }
+
+  function applyRoleLocks() {
+    const isAdmin = session && session.role === 'admin';
+    const isSupervisor = session && session.role === 'supervisor';
+
+    document.querySelectorAll('.admin-only').forEach(el => {
+      el.disabled = !isAdmin;
+    });
+    document.querySelectorAll('.editable-field').forEach(el => {
+      el.disabled = isSupervisor;
+    });
+    document.getElementById('save-customer-btn').style.display = isSupervisor ? 'none' : 'inline-flex';
+    document.getElementById('add-visit-btn').style.display = isSupervisor ? 'none' : 'inline-flex';
+  }
+
+  function switchView(viewName) {
+    document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+    document.getElementById('view-' + viewName).classList.add('active');
+
+    document.querySelectorAll('.nav-item').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.view === viewName);
+    });
+
+    const titles = {
+      dashboard: 'داشبورد',
+      pharmacies: 'لیست داروخانه‌ها',
+      customer: 'شناسنامه مشتری',
+      followups: 'پیگیری‌های فعال',
+      planner: 'پلنر روزانه',
+      settings: 'تنظیمات'
+    };
+    document.getElementById('header-title').textContent = titles[viewName] || 'پلنر';
+
+    if (viewName === 'dashboard') renderDashboard();
+    if (viewName === 'pharmacies') renderPharmacies();
+    if (viewName === 'followups') renderFollowups();
+  }
+
+  function switchDashTab(tab) {
+    dashTab = tab;
+    document.getElementById('stat-today-btn').classList.toggle('active-stat', tab === 'today');
+    document.getElementById('stat-followup-btn').classList.toggle('active-stat', tab === 'followup');
+    renderDashboard();
+  }
+
+  function getAllFollowupsSorted() {
+    const list = [];
+    customers.forEach(c => {
+      (c.visits || []).forEach(v => {
+        if (v.followupDate && v.followupDate.trim() !== '') {
+          list.push({
+            customerId: c.id,
+            pharmacy: c.pharmacy,
+            name: c.name,
+            followupDate: v.followupDate,
+            followupNote: v.followupNote || 'پیگیری سفارش',
+            visitType: v.type
+          });
+        }
+      });
+    });
+    return list.sort((a, b) => a.followupDate.localeCompare(b.followupDate));
+  }
+
+  function renderDashboard() {
+    const todayVisits = [];
+    customers.forEach(c => {
+      (c.visits || []).forEach(v => {
+        if (v.date === TODAY_STR) {
+          todayVisits.push({ customerId: c.id, pharmacy: c.pharmacy, name: c.name, type: v.type, result: v.result });
+        }
+      });
+    });
+    const followups = getAllFollowupsSorted();
+
+    document.getElementById('stat-today-count').textContent = todayVisits.length;
+    document.getElementById('stat-followup-count').textContent = followups.length;
+
+    const container = document.getElementById('dash-list-container');
+    if (dashTab === 'today') {
+      document.getElementById('dash-list-title').textContent = 'لیست ویزیت‌های امروز';
+      if (todayVisits.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:#6b7280; font-size:0.85rem; padding:14px;">هنوز ویزیتی برای امروز ثبت نشده است.</div>';
+        return;
+      }
+      container.innerHTML = todayVisits.map(v => `
+        <div class="list-item" onclick="openCustomer(${v.customerId})">
+          <div>
+            <div class="list-item-title">${v.pharmacy} (${v.name})</div>
+            <div class="list-item-sub">${v.type} — نتیجه: ${v.result || 'ثبت نشده'}</div>
+          </div>
+          <span class="badge badge-green">انجام شد</span>
+        </div>
+      `).join('');
+    } else {
+      document.getElementById('dash-list-title').textContent = 'پیگیری‌های فعال (نزدیک‌ترین تاریخ)';
+      if (followups.length === 0) {
+        container.innerHTML = '<div style="text-align:center; color:#6b7280; font-size:0.85rem; padding:14px;">پیگیری فعالی ثبت نشده است.</div>';
+        return;
+      }
+      container.innerHTML = followups.map(f => `
+        <div class="list-item" onclick="openCustomer(${f.customerId})">
+          <div>
+            <div class="list-item-title">${f.pharmacy}</div>
+            <div class="list-item-sub">${f.followupNote}</div>
+          </div>
+          <span class="badge badge-gold">${f.followupDate}</span>
+        </div>
+      `).join('');
+    }
+  }
+
+  function renderPharmacies() {
+    const q = document.getElementById('pharmacy-search').value.trim().toLowerCase();
+    const sorted = [...customers]
+      .filter(c => c.pharmacy.toLowerCase().includes(q) || c.name.toLowerCase().includes(q))
+      .sort((a, b) => a.pharmacy.localeCompare(b.pharmacy, 'fa'));
+
+    const container = document.getElementById('pharmacies-container');
+    if (sorted.length === 0) {
+      container.innerHTML = '<div class="card"><div class="card-body" style="text-align:center; color:#6b7280;">موردی یافت نشد.</div></div>';
+      return;
+    }
+    container.innerHTML = sorted.map(c => `
+      <div class="list-item" onclick="openCustomer(${c.id})">
+        <div>
+          <div class="list-item-title">${c.pharmacy}</div>
+          <div class="list-item-sub">${c.name} • ${c.phone}</div>
+        </div>
+        <span class="badge ${c.status === 'ویژه' ? 'badge-gold' : 'badge-gray'}">${c.status === 'ویژه' ? '★ ویژه' : 'عادی'}</span>
+      </div>
+    `).join('');
+  }
+
+  function addNewPharmacy() {
+    const newId = Date.now();
+    const newCust = {
+      id: newId,
+      pharmacy: "داروخانه جدید",
+      name: "نام مشتری",
+      phone: "",
+      address: "",
+      orderManager: "",
+      orderPhone: "",
+      contactType: "حضوری",
+      status: "عادی",
+      consumed: "",
+      basket: "",
+      suggested: "",
+      paymentType: "نقدی",
+      firstInvoice: TODAY_STR,
+      accountant: "",
+      accountantPhone: "",
+      visits: []
+    };
+    customers.push(newCust);
+    saveCustomers();
+    openCustomer(newId);
+    showToast('داروخانه جدید اضافه شد؛ اطلاعات را ویرایش و ذخیره کنید.');
+  }
+
+  function openCustomer(id) {
+    currentCustomerId = id;
+    const c = customers.find(x => x.id === id);
+    if (!c) return;
+
+    document.getElementById('c-pharmacy').value = c.pharmacy || '';
+    document.getElementById('c-name').value = c.name || '';
+    document.getElementById('c-phone').value = c.phone || '';
+    document.getElementById('c-address').value = c.address || '';
+    document.getElementById('c-contactType').value = c.contactType || 'حضوری';
+    document.getElementById('c-orderManager').value = c.orderManager || '';
+    document.getElementById('c-orderPhone').value = c.orderPhone || '';
+    document.getElementById('c-consumed').value = c.consumed || '';
+    document.getElementById('c-basket').value = c.basket || '';
+    document.getElementById('c-suggested').value = c.suggested || '';
+    document.getElementById('c-paymentType').value = c.paymentType || 'نقدی';
+    document.getElementById('c-firstInvoice').value = c.firstInvoice || '';
+    document.getElementById('c-accountant').value = c.accountant || '';
+    document.getElementById('c-accountantPhone').value = c.accountantPhone || '';
+    document.getElementById('v-date').value = TODAY_STR;
+    document.getElementById('v-followup-date').value = '';
+    document.getElementById('v-result').value = '';
+    document.getElementById('v-followup-note').value = '';
+
+    updateStatusToggleUI(c.status || 'عادی');
+    renderCustomerVisits(c);
+    applyRoleLocks();
+    switchView('customer');
+  }
+
+  function updateStatusToggleUI(status) {
+    const btnN = document.getElementById('btn-status-normal');
+    const btnV = document.getElementById('btn-status-vip');
+    const badge = document.getElementById('cust-type-badge');
+    btnN.className = 'toggle-btn' + (status === 'عادی' ? ' selected-normal' : '');
+    btnV.className = 'toggle-btn' + (status === 'ویژه' ? ' selected-vip' : '');
+    badge.className = 'badge ' + (status === 'ویژه' ? 'badge-gold' : 'badge-gray');
+    badge.textContent = status === 'ویژه' ? '★ ویژه' : 'عادی';
+  }
+
+  function setCustomerStatus(status) {
+    if (session.role === 'supervisor') return;
+    const c = customers.find(x => x.id === currentCustomerId);
+    if (!c) return;
+    c.status = status;
+    saveCustomers();
+    updateStatusToggleUI(status);
+    showToast(`وضعیت مشتری به «${status}» تغییر یافت.`);
+  }
+
+  function saveCurrentCustomer() {
+    if (session.role === 'supervisor') return;
+    const c = customers.find(x => x.id === currentCustomerId);
+    if (!c) return;
+
+    if (session.role === 'admin') {
+      c.pharmacy = document.getElementById('c-pharmacy').value.trim();
+      c.name = document.getElementById('c-name').value.trim();
+      c.phone = document.getElementById('c-phone').value.trim();
+      c.address = document.getElementById('c-address').value.trim();
+      c.orderManager = document.getElementById('c-orderManager').value.trim();
+      c.orderPhone = document.getElementById('c-orderPhone').value.trim();
+    }
+
+    c.contactType = document.getElementById('c-contactType').value;
+    c.consumed = document.getElementById('c-consumed').value.trim();
+    c.basket = document.getElementById('c-basket').value.trim();
+    c.suggested = document.getElementById('c-suggested').value.trim();
+    c.paymentType = document.getElementById('c-paymentType').value;
+    c.firstInvoice = document.getElementById('c-firstInvoice').value;
+    c.accountant = document.getElementById('c-accountant').value.trim();
+    c.accountantPhone = document.getElementById('c-accountantPhone').value.trim();
+
+    saveCustomers();
+    showToast('اطلاعات شناسنامه ذخیره شد.');
+  }
+
+  function addVisitRecord() {
+    if (session.role === 'supervisor') return;
+    const c = customers.find(x => x.id === currentCustomerId);
+    if (!c) return;
+
+    const visit = {
+      type: document.getElementById('v-type').value,
+      date: document.getElementById('v-date').value || TODAY_STR,
+      result: document.getElementById('v-result').value.trim(),
+      followupDate: document.getElementById('v-followup-date').value,
+      followupNote: document.getElementById('v-followup-note').value.trim()
+    };
+
+    if (!c.visits) c.visits = [];
+    c.visits.unshift(visit);
+    saveCustomers();
+    renderCustomerVisits(c);
+    document.getElementById('v-result').value = '';
+    document.getElementById('v-followup-date').value = '';
+    document.getElementById('v-followup-note').value = '';
+    showToast('ویزیت ثبت شد و در داشبورد و پیگیری‌ها قرار گرفت.');
+  }
+
+  function renderCustomerVisits(c) {
+    const container = document.getElementById('customer-visits-list');
+    const visits = c.visits || [];
+    if (visits.length === 0) {
+      container.innerHTML = '<div style="font-size:0.8rem; color:#6b7280;">هنوز سابقه ویزیتی ثبت نشده است.</div>';
+      return;
+    }
+    container.innerHTML = visits.map((v, idx) => `
+      <div class="list-item" style="cursor:default; display:block;">
+        <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+          <strong>ویزیت شماره ${visits.length - idx} (${v.type})</strong>
+          <span style="color:var(--primary); font-weight:700;">${v.date}</span>
+        </div>
+        <div style="font-size:0.8rem; margin-top:4px;">نتیجه: ${v.result || '—'}</div>
+        ${v.followupDate ? `<div style="font-size:0.78rem; color:#92400e; margin-top:4px;">پیگیری بعدی: ${v.followupDate} (${v.followupNote || 'بدون توضیح'})</div>` : ''}
+      </div>
+    `).join('');
+  }
+
+  function renderFollowups() {
+    const list = getAllFollowupsSorted();
+    const container = document.getElementById('followups-container');
+    if (list.length === 0) {
+      container.innerHTML = '<div style="text-align:center; color:#6b7280; font-size:0.85rem;">پیگیری فعالی ثبت نشده است.</div>';
+      return;
+    }
+    container.innerHTML = list.map(f => `
+      <div class="list-item" onclick="openCustomer(${f.customerId})">
+        <div>
+          <div class="list-item-title">${f.pharmacy} — ${f.name}</div>
+          <div class="list-item-sub">${f.followupNote}</div>
+        </div>
+        <span class="badge badge-gold">${f.followupDate}</span>
+      </div>
+    `).join('');
+  }
+
+  // --- Planner ---
+  function loadPlanner() {
+    const p = JSON.parse(localStorage.getItem('vp_planner') || '{}');
+    document.getElementById('plan-quota').value = p.quota || '';
+    document.getElementById('plan-daily').value = p.daily || '';
+    document.getElementById('plan-price').value = p.price || '';
+    document.getElementById('plan-payment').value = p.payment || '';
+  }
+
+  function savePlanner() {
+    if (session && session.role === 'supervisor') return;
+    const p = {
+      quota: document.getElementById('plan-quota').value,
+      daily: document.getElementById('plan-daily').value,
+      price: document.getElementById('plan-price').value,
+      payment: document.getElementById('plan-payment').value
+    };
+    localStorage.setItem('vp_planner', JSON.stringify(p));
+  }
+
+  // --- Copy helper ---
+  function copyText(inputId) {
+    const val = document.getElementById(inputId).value;
+    if (!val) return;
+    navigator.clipboard.writeText(val).then(() => showToast('شماره کپی شد: ' + val));
+  }
+
+  // --- Exit Modal ---
+  function openExitModal() { document.getElementById('exit-modal').classList.add('open'); }
+  function closeExitModal() { document.getElementById('exit-modal').classList.remove('open'); }
+  function confirmLogout() {
+    localStorage.removeItem('vp_session');
+    session = null;
+    closeExitModal();
+    document.getElementById('login-screen').style.display = 'flex';
+  }
+
+  // --- Jalali Calendar Popup ---
+  function openCalendar(inputId) {
+    if (session && session.role === 'supervisor') return;
+    activeDateInputId = inputId;
+    renderCalendar();
+    document.getElementById('calendar-modal').classList.add('open');
+  }
+  function closeCalendar() { document.getElementById('calendar-modal').classList.remove('open'); }
+  function changeCalMonth(delta) {
+    calMonth += delta;
+    if (calMonth > 12) { calMonth = 1; calYear++; }
+    if (calMonth < 1) { calMonth = 12; calYear--; }
+    renderCalendar();
+  }
+  function renderCalendar() {
+    document.getElementById('cal-month-year').textContent = `${JALALI_MONTHS[calMonth - 1]} ${calYear}`;
+    const grid = document.getElementById('cal-grid');
+    const days = DAYS_IN_MONTH(calYear, calMonth);
+    let html = ['ش','ی','د','س','چ','پ','ج'].map(d => `<div class="cal-day-name">${d}</div>`).join('');
+    for (let d = 1; d <= days; d++) {
+      const fStr = formatJ(calYear, calMonth, d);
+      const isToday = fStr === TODAY_STR;
+      html += `<div class="cal-day ${isToday ? 'today' : ''}" onclick="selectCalDate('${fStr}')">${d}</div>`;
+    }
+    grid.innerHTML = html;
+  }
+  function selectCalDate(dateStr) {
+    if (activeDateInputId) {
+      document.getElementById(activeDateInputId).value = dateStr;
+    }
+    closeCalendar();
+  }
+
+  // Boot
+  loadStorage();
+  initApp();
+</script>
+</body>
+</html>
